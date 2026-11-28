@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+<h1 class="mb-4">Assignments</h1>
+
+<section class="card card-body mb-4">
+  <h2 class="h5"><%= editing ? 'Edit assignment' : 'Add assignment' %></h2>
+
+  <form method="post"
+        action="<%= editing ? '/assignments/' + editing._id + '/edit' : '/assignments' %>"
+        class="row g-3">
+    <div class="col-md-5">
+      <label for="title" class="form-label">Title</label>
+      <input id="title" name="title" class="form-control"
+             value="<%= editing ? editing.title : '' %>" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="course" class="form-label">Course</label>
+      <input id="course" name="course" class="form-control"
+             value="<%= editing ? editing.course : '' %>" required>
+    </div>
+
+    <div class="col-md-3">
+      <label for="dueDate" class="form-label">Due date</label>
+      <input id="dueDate" name="dueDate" type="date" class="form-control"
+             value="<%= editing ? editing.dueDate : '' %>" required>
+    </div>
+
+    <div class="col-12">
+      <button class="btn btn-primary"><%= editing ? 'Save changes' : 'Add assignment' %></button>
+      <% if (editing) { %>
+        <a href="/assignments" class="btn btn-outline-secondary">Cancel</a>
+      <% } %>
+    </div>
+  </form>
+</section>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Course</th>
+        <th scope="col">Due date</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (assignments.length === 0) { %>
+        <tr><td colspan="4">No assignments yet.</td></tr>
+      <% } %>
+
+      <% assignments.forEach((assignment) => { %>
+        <tr>
+          <td><%= assignment.title %></td>
+          <td><%= assignment.course %></td>
+          <td><%= assignment.dueDate %></td>
+          <td class="text-nowrap">
+            <a href="/assignments/<%= assignment._id %>/edit"
+               class="btn btn-sm btn-outline-primary">Edit</a>
+            <form method="post" action="/assignments/<%= assignment._id %>/delete"
+                  class="d-inline" onsubmit="return confirm('Delete this assignment?');">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>
